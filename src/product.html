@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Honey Details | House of Shudda</title>
+  <meta name="description" content="Learn more about House of Shudda raw honeys—lab tested, ethically sourced, and shipped fresh across India.">
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --warm-brown: #8B6F47;
+      --cream: #FFF8F0;
+      --teal: #2C7A7B;
+      --dark-brown: #3E2723;
+      --light-gray: #F5F5F5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Open Sans', sans-serif; color: var(--dark-brown); background: white; line-height: 1.6; }
+    a { color: var(--teal); text-decoration: none; }
+
+    header { background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+    nav { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: var(--warm-brown); }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; font-weight: 600; }
+    .nav-links a { color: var(--dark-brown); }
+
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; font-weight: 600; margin-bottom: 0.5rem; }
+    h1 { font-size: 2rem; line-height: 1.2; }
+    h2 { font-size: 1.4rem; color: var(--warm-brown); }
+
+    .page { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+    .crumbs { font-size: 0.9rem; margin-bottom: 1.5rem; color: var(--warm-brown); }
+
+    .product-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+    .product-gallery { background: var(--cream); padding: 2rem; border-radius: 10px; text-align: center; }
+    .product-gallery-main { font-size: 6rem; min-height: 260px; display: flex; align-items: center; justify-content: center; }
+
+    .product-info-card { background: white; border-radius: 10px; padding: 1.75rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .product-meta { color: var(--warm-brown); margin: 0.5rem 0 1rem; }
+    .product-price { font-size: 1.8rem; color: var(--teal); font-weight: 700; margin: 0.5rem 0 1rem; }
+    .badge { display: inline-block; background: var(--cream); border: 1px solid rgba(0,0,0,0.05); padding: 4px 10px; border-radius: 999px; font-weight: 700; color: var(--warm-brown); }
+
+    .cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 1.5rem 0; }
+    .btn { padding: 12px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: var(--teal); color: white; }
+    .btn-primary:hover { background: var(--warm-brown); }
+    .btn-secondary { background: var(--gold); color: var(--dark-brown); }
+    .btn-secondary:hover { background: var(--warm-brown); color: white; }
+
+    .section { margin-top: 2rem; }
+    .card { background: var(--light-gray); padding: 1.25rem; border-radius: 10px; }
+
+    /* Cart styles (shared) */
+    .cart-toggle-btn { background: var(--teal); color: white; border-radius: 999px; padding: 10px 18px; font-weight: 700; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    .cart-toggle-btn:hover { background: var(--warm-brown); }
+    .badge-pill { background: white; color: var(--teal); padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.05); font-weight: 700; font-size: 0.8rem; }
+    .cart-floating { position: fixed; bottom: 20px; right: 20px; z-index: 120; }
+    .cart-panel { position: fixed; top: 0; right: 0; width: 360px; max-width: 90vw; height: 100vh; background: white; box-shadow: -8px 0 20px rgba(0,0,0,0.1); transform: translateX(100%); transition: transform 0.3s ease; z-index: 140; display: flex; flex-direction: column; }
+    .cart-panel.open { transform: translateX(0); }
+    .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); opacity: 0; visibility: hidden; transition: opacity 0.3s ease; z-index: 130; }
+    .cart-overlay.open { opacity: 1; visibility: visible; }
+    .cart-panel-header { padding: 1.2rem; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .cart-item { border: 1px solid #eee; border-radius: 8px; padding: 0.9rem; display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; }
+    .cart-qty { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+    .cart-qty button { width: 30px; height: 30px; border-radius: 6px; border: 1px solid #ddd; background: #fafafa; cursor: pointer; }
+    .cart-remove { background: transparent; border: none; color: #c62828; cursor: pointer; font-weight: 700; }
+    .cart-summary { padding: 1.2rem; border-top: 1px solid #eee; display: grid; gap: 0.5rem; }
+    .cart-summary-row { display: flex; justify-content: space-between; font-weight: 600; color: var(--dark-brown); }
+    .checkout-button { background: var(--gold); color: var(--dark-brown); width: 100%; padding: 12px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+    .checkout-button:hover { background: var(--warm-brown); color: white; }
+    .empty-cart { text-align: center; color: var(--warm-brown); padding: 2rem 0; }
+    .checkout-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.25s ease; z-index: 150; }
+    .checkout-modal.open { opacity: 1; visibility: visible; }
+    .checkout-card { background: white; border-radius: 12px; padding: 1.5rem; width: min(520px, 92vw); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+    .checkout-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .checkout-grid { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+    .checkout-grid label { font-weight: 600; color: var(--dark-brown); }
+    .checkout-grid input, .checkout-grid textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #ddd; font-family: inherit; }
+    .payment-actions { display: grid; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .payment-actions button { padding: 12px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; }
+    .payment-stripe { background: var(--teal); color: white; }
+    .payment-cod { background: #f5f5f5; color: var(--dark-brown); border: 1px solid #ddd; }
+    .payment-status { font-size: 0.95rem; color: var(--warm-brown); }
+
+    @media (max-width: 900px) {
+      .product-detail-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="logo" href="./">🍯 House of Shudda</a>
+      <ul class="nav-links">
+        <li><a href="./index.html#shop">Shop</a></li>
+        <li><a href="./index.html#about">About</a></li>
+        <li><a href="./index.html#blog">Blog</a></li>
+      </ul>
+      <button class="cart-toggle-btn" id="cart-open" aria-label="Open cart">🛒 Cart <span class="badge-pill" id="cart-count">0</span></button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="crumbs"><a href="./index.html#shop">← Back to shop</a></div>
+    <div class="product-detail-grid" id="product-container">
+      <!-- Filled by script -->
+    </div>
+
+    <section class="section">
+      <h2>Why customers love it</h2>
+      <div class="card" id="product-description">Lab-tested, raw, and ethically sourced.</div>
+    </section>
+  </main>
+
+  <div class="cart-floating">
+    <button class="cart-toggle-btn" id="cart-open-floating" aria-label="Open cart floating">🛒 Cart <span class="badge-pill" id="cart-count-floating">0</span></button>
+  </div>
+
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-panel" id="cart-panel" aria-hidden="true">
+    <div class="cart-panel-header">
+      <h3>Your Cart</h3>
+      <button class="cart-remove" id="cart-close" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-summary">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">₹0</span>
+      </div>
+      <button class="checkout-button" id="checkout-button">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <div class="checkout-modal" id="checkout-modal" aria-hidden="true">
+    <div class="checkout-card">
+      <div class="checkout-header">
+        <h3>Checkout</h3>
+        <button class="cart-remove" id="checkout-close" aria-label="Close checkout">×</button>
+      </div>
+      <form class="checkout-grid" id="checkout-form">
+        <div>
+          <label for="customer-name">Full Name</label>
+          <input id="customer-name" name="name" type="text" placeholder="Priya Mehta" required>
+        </div>
+        <div>
+          <label for="customer-email">Email</label>
+          <input id="customer-email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div>
+          <label for="customer-phone">Phone</label>
+          <input id="customer-phone" name="phone" type="tel" placeholder="+91 98765 43210" required>
+        </div>
+        <div>
+          <label for="customer-address">Shipping Address</label>
+          <textarea id="customer-address" name="address" rows="3" placeholder="House no, street, city, PIN" required></textarea>
+        </div>
+      </form>
+      <div class="payment-actions">
+        <button class="payment-stripe" id="pay-razorpay">Pay with Razorpay (Test)</button>
+        <button class="payment-cod" id="pay-cod">Cash on Delivery</button>
+      </div>
+      <p class="payment-status" id="payment-status">Test mode: set window.RAZORPAY_KEY_ID and backend /api/create-razorpay-order to accept real payments.</p>
+    </div>
+  </div>
+
+  <script src="./products.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    const productMap = (window.SHOP_PRODUCTS || []).reduce((acc, p) => { acc[p.id] = p; return acc; }, {});
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get('id');
+    const product = productMap[productId];
+
+    const container = document.getElementById('product-container');
+    const descEl = document.getElementById('product-description');
+
+    if (!product) {
+      container.innerHTML = '<p>Product not found. <a href="./index.html#shop">Go back</a></p>';
+    } else {
+      container.innerHTML = `
+        <div class="product-gallery">
+          <div class="product-gallery-main">🍯</div>
+        </div>
+        <div class="product-info-card">
+          <h1>${product.name}</h1>
+          <div class="product-meta">Rated ${product.rating || '4.9'} • ${product.reviews || '100+'} reviews</div>
+          <div class="badge">${product.badge || 'Pure & Raw'}</div>
+          <div class="product-price">₹${Number(product.price).toLocaleString('en-IN')}</div>
+          <div class="cta-row">
+            <button class="btn btn-primary" id="add-to-cart-detail">Add to Cart</button>
+            <button class="btn btn-secondary" id="buy-now">Buy Now</button>
+          </div>
+        </div>
+      `;
+      descEl.textContent = product.description || 'Raw, lab-tested honey.';
+    }
+
+    const CART_STORAGE_KEY = 'shudda_cart_v1';
+    const cart = [];
+    const loadCart = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
+        if (Array.isArray(saved)) cart.push(...saved);
+      } catch (e) { console.warn('Could not load cart', e); }
+    };
+    const saveCart = () => {
+      try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (e) { console.warn('Could not save cart', e); }
+    };
+
+    const cartPanel = document.getElementById('cart-panel');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const cartItemsEl = document.getElementById('cart-items');
+    const cartSubtotalEl = document.getElementById('cart-subtotal');
+    const cartCountEls = [document.getElementById('cart-count'), document.getElementById('cart-count-floating')];
+    const checkoutModal = document.getElementById('checkout-modal');
+    const paymentStatus = document.getElementById('payment-status');
+    const checkoutButton = document.getElementById('checkout-button');
+    const checkoutClose = document.getElementById('checkout-close');
+    const checkoutForm = document.getElementById('checkout-form');
+    const payRazorBtn = document.getElementById('pay-razorpay');
+    const payCodBtn = document.getElementById('pay-cod');
+
+    const formatINR = (value) => `₹${value.toLocaleString('en-IN')}`;
+    const getCartCount = () => cart.reduce((sum, item) => sum + item.qty, 0);
+
+    const toggleCart = (open) => {
+      if (open) {
+        cartPanel.classList.add('open');
+        cartOverlay.classList.add('open');
+        cartPanel.setAttribute('aria-hidden', 'false');
+      } else {
+        cartPanel.classList.remove('open');
+        cartOverlay.classList.remove('open');
+        cartPanel.setAttribute('aria-hidden', 'true');
+      }
+    };
+
+    const renderCart = () => {
+      cartItemsEl.innerHTML = '';
+      if (!cart.length) {
+        cartItemsEl.innerHTML = '<div class="empty-cart">Your cart is empty. Add a jar to begin.</div>';
+      } else {
+        cart.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'cart-item';
+          row.innerHTML = `
+            <div>
+              <h4>${item.name}</h4>
+              <div class="cart-item-meta">${item.qty} x ${formatINR(item.price)}</div>
+              <div class="cart-qty">
+                <button data-action="dec" data-id="${item.id}">−</button>
+                <span>${item.qty}</span>
+                <button data-action="inc" data-id="${item.id}">+</button>
+                <button class="cart-remove" data-action="remove" data-id="${item.id}">Remove</button>
+              </div>
+            </div>
+            <div><strong>${formatINR(item.price * item.qty)}</strong></div>
+          `;
+          cartItemsEl.appendChild(row);
+        });
+      }
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      cartSubtotalEl.textContent = formatINR(subtotal);
+      cartCountEls.forEach((el) => el && (el.textContent = getCartCount()));
+      saveCart();
+    };
+
+    const addToCart = (id) => {
+      const p = productMap[id];
+      if (!p) return;
+      const existing = cart.find((i) => i.id === id);
+      if (existing) existing.qty += 1; else cart.push({ id, name: p.name, price: Number(p.price), qty: 1 });
+      renderCart();
+      toggleCart(true);
+    };
+
+    const updateQuantity = (id, delta) => {
+      const item = cart.find((i) => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        const idx = cart.findIndex((i) => i.id === id);
+        cart.splice(idx, 1);
+      }
+      renderCart();
+    };
+
+    document.getElementById('cart-open')?.addEventListener('click', () => toggleCart(true));
+    document.getElementById('cart-open-floating')?.addEventListener('click', () => toggleCart(true));
+    document.getElementById('cart-close')?.addEventListener('click', () => toggleCart(false));
+    cartOverlay?.addEventListener('click', () => toggleCart(false));
+
+    cartItemsEl?.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      const id = target.dataset.id;
+      if (!id) return;
+      if (target.dataset.action === 'inc') updateQuantity(id, 1);
+      if (target.dataset.action === 'dec') updateQuantity(id, -1);
+      if (target.dataset.action === 'remove') updateQuantity(id, -Infinity);
+    });
+
+    if (product) {
+      document.getElementById('add-to-cart-detail')?.addEventListener('click', () => addToCart(product.id));
+      document.getElementById('buy-now')?.addEventListener('click', () => {
+        addToCart(product.id);
+        toggleCart(true);
+        document.getElementById('checkout-button')?.click();
+      });
+    }
+
+    const openCheckout = () => {
+      if (!cart.length) { alert('Your cart is empty. Add a product to proceed.'); return; }
+      checkoutModal.classList.add('open');
+      checkoutModal.setAttribute('aria-hidden', 'false');
+    };
+    const closeCheckout = () => {
+      checkoutModal.classList.remove('open');
+      checkoutModal.setAttribute('aria-hidden', 'true');
+    };
+    checkoutButton?.addEventListener('click', openCheckout);
+    checkoutClose?.addEventListener('click', closeCheckout);
+    checkoutModal?.addEventListener('click', (event) => { if (event.target === checkoutModal) closeCheckout(); });
+
+    const simulateSuccess = (method) => {
+      paymentStatus.textContent = `Order placed via ${method}. (Demo mode)`;
+      cart.length = 0;
+      renderCart();
+      setTimeout(() => { closeCheckout(); toggleCart(false); }, 900);
+    };
+
+    const startRazorpayCheckout = async () => {
+      if (!cart.length) { paymentStatus.textContent = 'Add items before paying.'; return; }
+      const keyId = window.RAZORPAY_KEY_ID || 'rzp_test_replace_me';
+      if (!window.Razorpay) { paymentStatus.textContent = 'Razorpay script failed to load.'; return; }
+      const payload = {
+        items: cart.map((item) => ({ id: item.id, name: item.name, price: item.price, quantity: item.qty })),
+        customer: {
+          name: checkoutForm?.name?.value,
+          email: checkoutForm?.email?.value,
+          phone: checkoutForm?.phone?.value,
+          address: checkoutForm?.address?.value,
+        },
+      };
+      if (keyId.includes('replace')) { paymentStatus.textContent = 'Demo mode: set window.RAZORPAY_KEY_ID and implement /api/create-razorpay-order for real payments.'; simulateSuccess('Razorpay (demo)'); return; }
+      paymentStatus.textContent = 'Creating order...';
+      try {
+        const response = await fetch('/api/create-razorpay-order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!response.ok) throw new Error('Order creation failed.');
+        const data = await response.json();
+        const options = {
+          key: data.key || keyId,
+          amount: data.amount,
+          currency: data.currency || 'INR',
+          name: 'House of Shudda',
+          description: 'Secure payment',
+          order_id: data.orderId,
+          prefill: { name: payload.customer.name, email: payload.customer.email, contact: payload.customer.phone },
+          notes: { address: payload.customer.address },
+          handler: function () { simulateSuccess('Razorpay'); },
+          theme: { color: '#2C7A7B' },
+        };
+        const rzp = new Razorpay(options);
+        rzp.on('payment.failed', function (resp) { paymentStatus.textContent = `Payment failed: ${resp.error?.description || 'unknown error'}`; });
+        rzp.open();
+      } catch (err) { paymentStatus.textContent = `Payment error: ${err.message}`; }
+    };
+
+    payRazorBtn?.addEventListener('click', (event) => { event.preventDefault(); startRazorpayCheckout(); });
+    payCodBtn?.addEventListener('click', (event) => { event.preventDefault(); simulateSuccess('Cash on Delivery'); });
+
+    loadCart();
+    renderCart();
+  </script>
+</body>
+</html>
